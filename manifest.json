@@ -1,10 +1,20 @@
 {
     "manifest_version": 3,
     "name": "Screen Snow",
-    "version": "0.1",
+    "version": "1.0",
     "description":"Snow effect on your screen",
     "permissions": ["storage"],
+    "icons": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "128": "icons/icon128.png"
+    },
     "action":{
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "32": "icons/icon32.png",
+            "128": "icons/icon128.png"
+        },
         "default_popup": "popup.html"
     },
     "content_scripts": [
