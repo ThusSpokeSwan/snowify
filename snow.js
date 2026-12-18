@@ -35,12 +35,39 @@
     }
 
     let flakes = [];
-
-    for(let i = 0; i < 100; i++){
-        flakes.push(createFlake(true));
-    }
-
+    let currentLevel = 0;
     let animationId = null;
+
+    function setSnowLevel(level){
+
+        currentLevel = level;
+
+        const targetCount = Math.round(level * 2.5);
+
+        if (targetCount === 0){
+            flakes = [];
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if(animationId !== null){
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+
+            return;
+        }
+
+        while(flakes.length < targetCount){
+            flakes.push(createFlake(true));
+        }
+
+        if(flakes.length > targetCount){
+            flakes.length = targetCount;
+        }
+
+        if(!animationId && !document.hidden){
+            render();
+        }
+    }
 
     function render(){
 
@@ -76,14 +103,22 @@
         animationId = requestAnimationFrame(render);
     }
 
-    render();
-
     document.addEventListener('visibilitychange', () => {
         if(document.hidden && animationId !== null){
             cancelAnimationFrame(animationId);
             animationId = null;
-        } else if(!document.hidden && animationId === null){
+        } else if(!document.hidden && animationId === null && currentLevel > 0){
             render();
+        }
+    });
+
+    chrome.storage.local.get({ snowLevel: 35}, (data) => {
+        setSnowLevel(data.snowLevel);
+    });
+
+    chrome.storage.onChanged.addListener((changes, area) => {
+        if(area === 'local' && changes.snowLevel){
+            setSnowLevel(changes.snowLevel.newValue);
         }
     });
 

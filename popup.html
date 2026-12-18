@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screen Snow</title>
+
+    <style>
+        body {
+            width: 200px;
+            padding: 14px 16px;
+            margin: 0;
+            box-sizing: border-box;
+            background: #111317;
+            color: #e6edf3;
+            font-family: system-ui, sans-serif;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        #levelValue {
+            font-variant-numeric: tabular-nums;
+            color: #aab6c5;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            appearance: none;
+            height: 4px;
+            background: #2b303a;
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #e6edf3;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <span>Snow</span>
+        <span id="levelValue">35%</span>
+    </div>
+
+    <input
+        type="range"
+        id="snowSlider"
+        min="0"
+        max="100"
+        value="35"
+    >
+
+    <script src="popup.js"></script>
+
+</body>
+</html>
