@@ -1,4 +1,4 @@
-# Screen Snow
+# Snowify
 
 A lightweight Chrome extension (Manifest V3) that adds controllable falling snow to any webpage using an HTML5 `<canvas>` overlay.
 
@@ -16,7 +16,7 @@ A lightweight Chrome extension (Manifest V3) that adds controllable falling snow
 
 1. Clone this repository or download it as a ZIP file:
    ```bash
-   git clone [https://github.com/ThusSpokeSwan/screen-snow.git](https://github.com/ThusSpokeSwan/screen-snow.git)
+   git clone [https://github.com/ThusSpokeSwan/snowify.git](https://github.com/ThusSpokeSwan/snowify.git)
    ```
 2. Open Chrome and go to `chrome://extensions`.
 3. Enable **Developer mode** in the top right corner.
@@ -26,7 +26,7 @@ A lightweight Chrome extension (Manifest V3) that adds controllable falling snow
 ## Project Structure
 
 ```text
-screen-snow/
+snowify/
 ├── icons/
 │   ├── icon16.png
 │   ├── icon32.png
