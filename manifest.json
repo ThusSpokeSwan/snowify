@@ -1,0 +1,12 @@
+{
+    "manifest_version": 3,
+    "name": "Screen Snow",
+    "version": "0.1",
+    "description":"Snow effect on your screen",
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["snow.js"]
+        }
+    ]
+}
